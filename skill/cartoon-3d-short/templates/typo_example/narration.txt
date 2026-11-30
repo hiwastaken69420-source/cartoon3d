@@ -1,0 +1,8 @@
+In nineteen sixty-two, NASA blew up its own rocket because of one tiny line.
+In July, at Cape Canaveral, America's first probe to Venus sits on the pad, worth eighteen and a half million dollars. Engineers have checked everything. Almost everything.
+Liftoff. It climbs beautifully. Then it wobbles. Then it swerves. Then it points nowhere near Venus.
+Almost five minutes in, a safety officer presses the destruct button.
+Luckily, nobody was on board. Unluckily, it was six seconds away from flying free.
+The cause? Someone copying the math by hand left out one little bar over one letter. With the bar, the computer steered by the rocket's average speed. Without it, it reacted to every tiny jitter, like a driver yanking the wheel at every pebble on the road. So when a piece of hardware glitched, the computer started fighting its own rocket. Left. Right. Left. Right.
+NASA checked every line again. Five weeks later, Mariner Two launched, and became the first spacecraft ever to fly past another planet.
+A famous writer called it the most expensive hyphen in history. Which is funny. Because it wasn't even a hyphen. It was a line on top.

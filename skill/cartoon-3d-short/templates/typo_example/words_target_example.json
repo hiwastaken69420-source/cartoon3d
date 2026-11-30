@@ -1,0 +1,972 @@
+[
+ {
+  "word": "In",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "1962,",
+  "start": 0.16,
+  "end": 0.98
+ },
+ {
+  "word": "NASA",
+  "start": 1.52,
+  "end": 1.64
+ },
+ {
+  "word": "blew",
+  "start": 1.64,
+  "end": 1.96
+ },
+ {
+  "word": "up",
+  "start": 1.96,
+  "end": 2.18
+ },
+ {
+  "word": "its",
+  "start": 2.18,
+  "end": 2.32
+ },
+ {
+  "word": "own",
+  "start": 2.32,
+  "end": 2.5
+ },
+ {
+  "word": "rocket",
+  "start": 2.5,
+  "end": 2.84
+ },
+ {
+  "word": "because",
+  "start": 2.84,
+  "end": 3.18
+ },
+ {
+  "word": "of",
+  "start": 3.18,
+  "end": 3.36
+ },
+ {
+  "word": "one",
+  "start": 3.36,
+  "end": 3.58
+ },
+ {
+  "word": "tiny",
+  "start": 3.58,
+  "end": 3.96
+ },
+ {
+  "word": "line",
+  "start": 3.96,
+  "end": 4.34
+ },
+ {
+  "word": "In",
+  "start": 4.34,
+  "end": 4.532
+ },
+ {
+  "word": "July,",
+  "start": 4.532,
+  "end": 4.948
+ },
+ {
+  "word": "at",
+  "start": 4.948,
+  "end": 5.14
+ },
+ {
+  "word": "Cape",
+  "start": 5.14,
+  "end": 5.428
+ },
+ {
+  "word": "Canaveral,",
+  "start": 5.428,
+  "end": 5.94
+ },
+ {
+  "word": "America's",
+  "start": 6.48,
+  "end": 7.06
+ },
+ {
+  "word": "first",
+  "start": 7.06,
+  "end": 7.24
+ },
+ {
+  "word": "probe",
+  "start": 7.24,
+  "end": 7.54
+ },
+ {
+  "word": "to",
+  "start": 7.54,
+  "end": 7.74
+ },
+ {
+  "word": "Venus",
+  "start": 7.74,
+  "end": 7.98
+ },
+ {
+  "word": "sits",
+  "start": 7.98,
+  "end": 8.22
+ },
+ {
+  "word": "on",
+  "start": 8.22,
+  "end": 8.44
+ },
+ {
+  "word": "the",
+  "start": 8.44,
+  "end": 8.54
+ },
+ {
+  "word": "pad.",
+  "start": 8.54,
+  "end": 8.82
+ },
+ {
+  "word": "Worth",
+  "start": 9.16,
+  "end": 9.22
+ },
+ {
+  "word": "eighteen",
+  "start": 9.22,
+  "end": 9.72
+ },
+ {
+  "word": "and",
+  "start": 9.72,
+  "end": 10.1
+ },
+ {
+  "word": "a",
+  "start": 10.1,
+  "end": 10.24
+ },
+ {
+  "word": "half",
+  "start": 10.24,
+  "end": 10.42
+ },
+ {
+  "word": "million",
+  "start": 10.42,
+  "end": 10.76
+ },
+ {
+  "word": "dollars.",
+  "start": 10.76,
+  "end": 11.24
+ },
+ {
+  "word": "Engineers",
+  "start": 11.78,
+  "end": 11.96
+ },
+ {
+  "word": "have",
+  "start": 11.96,
+  "end": 12.36
+ },
+ {
+  "word": "checked",
+  "start": 12.36,
+  "end": 12.62
+ },
+ {
+  "word": "everything.",
+  "start": 12.62,
+  "end": 13.18
+ },
+ {
+  "word": "Almost",
+  "start": 13.72,
+  "end": 13.9
+ },
+ {
+  "word": "everything",
+  "start": 13.9,
+  "end": 14.48
+ },
+ {
+  "word": "Liftoff.",
+  "start": 14.48,
+  "end": 15.16
+ },
+ {
+  "word": "It",
+  "start": 15.42,
+  "end": 15.52
+ },
+ {
+  "word": "climbs",
+  "start": 15.52,
+  "end": 15.86
+ },
+ {
+  "word": "beautifully.",
+  "start": 15.86,
+  "end": 16.36
+ },
+ {
+  "word": "Then",
+  "start": 16.88,
+  "end": 16.96
+ },
+ {
+  "word": "it",
+  "start": 16.96,
+  "end": 17.12
+ },
+ {
+  "word": "wobbles.",
+  "start": 17.12,
+  "end": 17.5
+ },
+ {
+  "word": "Then",
+  "start": 17.94,
+  "end": 18.06
+ },
+ {
+  "word": "it",
+  "start": 18.06,
+  "end": 18.26
+ },
+ {
+  "word": "swerves.",
+  "start": 18.26,
+  "end": 18.56
+ },
+ {
+  "word": "Then",
+  "start": 19.14,
+  "end": 19.3
+ },
+ {
+  "word": "it",
+  "start": 19.3,
+  "end": 19.46
+ },
+ {
+  "word": "points",
+  "start": 19.46,
+  "end": 19.7
+ },
+ {
+  "word": "nowhere",
+  "start": 19.7,
+  "end": 20.08
+ },
+ {
+  "word": "near",
+  "start": 20.08,
+  "end": 20.3
+ },
+ {
+  "word": "Venus",
+  "start": 20.3,
+  "end": 20.66
+ },
+ {
+  "word": "Almost",
+  "start": 20.66,
+  "end": 21.12
+ },
+ {
+  "word": "five",
+  "start": 21.12,
+  "end": 21.52
+ },
+ {
+  "word": "minutes",
+  "start": 21.52,
+  "end": 21.74
+ },
+ {
+  "word": "in,",
+  "start": 21.74,
+  "end": 22.12
+ },
+ {
+  "word": "a",
+  "start": 22.46,
+  "end": 22.46
+ },
+ {
+  "word": "safety",
+  "start": 22.46,
+  "end": 22.64
+ },
+ {
+  "word": "officer",
+  "start": 22.64,
+  "end": 23.12
+ },
+ {
+  "word": "presses",
+  "start": 23.12,
+  "end": 23.52
+ },
+ {
+  "word": "the",
+  "start": 23.52,
+  "end": 23.78
+ },
+ {
+  "word": "destruct",
+  "start": 23.78,
+  "end": 24.08
+ },
+ {
+  "word": "button",
+  "start": 24.08,
+  "end": 24.52
+ },
+ {
+  "word": "Luckily,",
+  "start": 24.52,
+  "end": 24.92
+ },
+ {
+  "word": "nobody",
+  "start": 25.22,
+  "end": 25.36
+ },
+ {
+  "word": "was",
+  "start": 25.36,
+  "end": 25.68
+ },
+ {
+  "word": "on",
+  "start": 25.68,
+  "end": 25.9
+ },
+ {
+  "word": "board.",
+  "start": 25.9,
+  "end": 26.1
+ },
+ {
+  "word": "Unluckily,",
+  "start": 26.52,
+  "end": 26.96
+ },
+ {
+  "word": "it",
+  "start": 27.24,
+  "end": 27.34
+ },
+ {
+  "word": "was",
+  "start": 27.34,
+  "end": 27.48
+ },
+ {
+  "word": "six",
+  "start": 27.48,
+  "end": 27.7
+ },
+ {
+  "word": "seconds",
+  "start": 27.7,
+  "end": 28.1
+ },
+ {
+  "word": "away",
+  "start": 28.1,
+  "end": 28.32
+ },
+ {
+  "word": "from",
+  "start": 28.32,
+  "end": 28.62
+ },
+ {
+  "word": "flying",
+  "start": 28.62,
+  "end": 28.9
+ },
+ {
+  "word": "free.",
+  "start": 28.9,
+  "end": 29.24
+ },
+ {
+  "word": "The",
+  "start": 29.34,
+  "end": 29.4
+ },
+ {
+  "word": "cause?",
+  "start": 29.4,
+  "end": 29.78
+ },
+ {
+  "word": "Someone",
+  "start": 29.78,
+  "end": 30.56
+ },
+ {
+  "word": "copying",
+  "start": 30.56,
+  "end": 31.1
+ },
+ {
+  "word": "the",
+  "start": 31.1,
+  "end": 31.28
+ },
+ {
+  "word": "math",
+  "start": 31.28,
+  "end": 31.52
+ },
+ {
+  "word": "by",
+  "start": 31.52,
+  "end": 31.76
+ },
+ {
+  "word": "hand",
+  "start": 31.76,
+  "end": 32.02
+ },
+ {
+  "word": "left",
+  "start": 32.02,
+  "end": 32.18
+ },
+ {
+  "word": "out",
+  "start": 32.18,
+  "end": 32.44
+ },
+ {
+  "word": "one",
+  "start": 32.44,
+  "end": 32.68
+ },
+ {
+  "word": "little",
+  "start": 32.68,
+  "end": 32.92
+ },
+ {
+  "word": "bar",
+  "start": 32.92,
+  "end": 33.18
+ },
+ {
+  "word": "over",
+  "start": 33.18,
+  "end": 33.46
+ },
+ {
+  "word": "one",
+  "start": 33.46,
+  "end": 33.74
+ },
+ {
+  "word": "letter.",
+  "start": 33.74,
+  "end": 34.08
+ },
+ {
+  "word": "With",
+  "start": 34.34,
+  "end": 34.5
+ },
+ {
+  "word": "the",
+  "start": 34.5,
+  "end": 34.66
+ },
+ {
+  "word": "bar,",
+  "start": 34.66,
+  "end": 34.9
+ },
+ {
+  "word": "the",
+  "start": 35.16,
+  "end": 35.2
+ },
+ {
+  "word": "computer",
+  "start": 35.2,
+  "end": 35.48
+ },
+ {
+  "word": "steered",
+  "start": 35.48,
+  "end": 35.86
+ },
+ {
+  "word": "by",
+  "start": 35.86,
+  "end": 36.12
+ },
+ {
+  "word": "the",
+  "start": 36.12,
+  "end": 36.28
+ },
+ {
+  "word": "rocket's",
+  "start": 36.28,
+  "end": 36.7
+ },
+ {
+  "word": "average",
+  "start": 36.7,
+  "end": 37.0
+ },
+ {
+  "word": "speed.",
+  "start": 37.0,
+  "end": 37.44
+ },
+ {
+  "word": "Without",
+  "start": 37.82,
+  "end": 38.04
+ },
+ {
+  "word": "it,",
+  "start": 38.04,
+  "end": 38.24
+ },
+ {
+  "word": "it",
+  "start": 38.38,
+  "end": 38.44
+ },
+ {
+  "word": "reacted",
+  "start": 38.44,
+  "end": 38.76
+ },
+ {
+  "word": "to",
+  "start": 38.76,
+  "end": 39.08
+ },
+ {
+  "word": "every",
+  "start": 39.08,
+  "end": 39.3
+ },
+ {
+  "word": "tiny",
+  "start": 39.3,
+  "end": 39.6
+ },
+ {
+  "word": "jitter,",
+  "start": 39.6,
+  "end": 39.88
+ },
+ {
+  "word": "like",
+  "start": 40.1,
+  "end": 40.18
+ },
+ {
+  "word": "a",
+  "start": 40.18,
+  "end": 40.32
+ },
+ {
+  "word": "driver",
+  "start": 40.32,
+  "end": 40.64
+ },
+ {
+  "word": "yanking",
+  "start": 40.64,
+  "end": 40.98
+ },
+ {
+  "word": "the",
+  "start": 40.98,
+  "end": 41.22
+ },
+ {
+  "word": "wheel",
+  "start": 41.22,
+  "end": 41.36
+ },
+ {
+  "word": "at",
+  "start": 41.36,
+  "end": 41.58
+ },
+ {
+  "word": "every",
+  "start": 41.58,
+  "end": 41.92
+ },
+ {
+  "word": "pebble",
+  "start": 41.92,
+  "end": 42.24
+ },
+ {
+  "word": "on",
+  "start": 42.24,
+  "end": 42.38
+ },
+ {
+  "word": "the",
+  "start": 42.38,
+  "end": 42.46
+ },
+ {
+  "word": "road.",
+  "start": 42.46,
+  "end": 42.72
+ },
+ {
+  "word": "So",
+  "start": 43.16,
+  "end": 43.3
+ },
+ {
+  "word": "when",
+  "start": 43.3,
+  "end": 43.44
+ },
+ {
+  "word": "a",
+  "start": 43.44,
+  "end": 43.54
+ },
+ {
+  "word": "piece",
+  "start": 43.54,
+  "end": 43.72
+ },
+ {
+  "word": "of",
+  "start": 43.72,
+  "end": 43.88
+ },
+ {
+  "word": "hardware",
+  "start": 43.88,
+  "end": 44.22
+ },
+ {
+  "word": "glitched,",
+  "start": 44.22,
+  "end": 44.64
+ },
+ {
+  "word": "the",
+  "start": 44.96,
+  "end": 45.04
+ },
+ {
+  "word": "computer",
+  "start": 45.04,
+  "end": 45.34
+ },
+ {
+  "word": "started",
+  "start": 45.34,
+  "end": 45.68
+ },
+ {
+  "word": "fighting",
+  "start": 45.68,
+  "end": 45.98
+ },
+ {
+  "word": "its",
+  "start": 45.98,
+  "end": 46.22
+ },
+ {
+  "word": "own",
+  "start": 46.22,
+  "end": 46.48
+ },
+ {
+  "word": "rocket.",
+  "start": 46.48,
+  "end": 46.86
+ },
+ {
+  "word": "Left.",
+  "start": 47.42,
+  "end": 47.42
+ },
+ {
+  "word": "Right.",
+  "start": 47.84,
+  "end": 47.98
+ },
+ {
+  "word": "Left.",
+  "start": 48.4,
+  "end": 48.64
+ },
+ {
+  "word": "Right",
+  "start": 49.06,
+  "end": 49.22
+ },
+ {
+  "word": "NASA",
+  "start": 49.22,
+  "end": 49.54
+ },
+ {
+  "word": "checked",
+  "start": 49.54,
+  "end": 49.9
+ },
+ {
+  "word": "every",
+  "start": 49.9,
+  "end": 50.22
+ },
+ {
+  "word": "line",
+  "start": 50.22,
+  "end": 50.48
+ },
+ {
+  "word": "again.",
+  "start": 50.48,
+  "end": 50.82
+ },
+ {
+  "word": "Five",
+  "start": 51.28,
+  "end": 51.52
+ },
+ {
+  "word": "weeks",
+  "start": 51.52,
+  "end": 51.72
+ },
+ {
+  "word": "later,",
+  "start": 51.72,
+  "end": 52.1
+ },
+ {
+  "word": "Mariner",
+  "start": 52.42,
+  "end": 52.6
+ },
+ {
+  "word": "Two",
+  "start": 52.6,
+  "end": 52.86
+ },
+ {
+  "word": "launched,",
+  "start": 52.86,
+  "end": 53.12
+ },
+ {
+  "word": "and",
+  "start": 53.5,
+  "end": 53.58
+ },
+ {
+  "word": "became",
+  "start": 53.58,
+  "end": 53.86
+ },
+ {
+  "word": "the",
+  "start": 53.86,
+  "end": 54.02
+ },
+ {
+  "word": "first",
+  "start": 54.02,
+  "end": 54.26
+ },
+ {
+  "word": "spacecraft",
+  "start": 54.26,
+  "end": 54.82
+ },
+ {
+  "word": "ever",
+  "start": 54.82,
+  "end": 55.2
+ },
+ {
+  "word": "to",
+  "start": 55.2,
+  "end": 55.42
+ },
+ {
+  "word": "fly",
+  "start": 55.42,
+  "end": 55.66
+ },
+ {
+  "word": "past",
+  "start": 55.66,
+  "end": 55.94
+ },
+ {
+  "word": "another",
+  "start": 55.94,
+  "end": 56.22
+ },
+ {
+  "word": "planet",
+  "start": 56.22,
+  "end": 56.56
+ },
+ {
+  "word": "A",
+  "start": 56.56,
+  "end": 56.82
+ },
+ {
+  "word": "famous",
+  "start": 56.82,
+  "end": 57.14
+ },
+ {
+  "word": "writer",
+  "start": 57.14,
+  "end": 57.44
+ },
+ {
+  "word": "called",
+  "start": 57.44,
+  "end": 57.8
+ },
+ {
+  "word": "it",
+  "start": 57.8,
+  "end": 58.0
+ },
+ {
+  "word": "the",
+  "start": 58.0,
+  "end": 58.12
+ },
+ {
+  "word": "most",
+  "start": 58.12,
+  "end": 58.3
+ },
+ {
+  "word": "expensive",
+  "start": 58.3,
+  "end": 58.8
+ },
+ {
+  "word": "hyphen",
+  "start": 58.8,
+  "end": 59.26
+ },
+ {
+  "word": "in",
+  "start": 59.26,
+  "end": 59.44
+ },
+ {
+  "word": "history.",
+  "start": 59.44,
+  "end": 59.8
+ },
+ {
+  "word": "Which",
+  "start": 60.24,
+  "end": 60.36
+ },
+ {
+  "word": "is",
+  "start": 60.36,
+  "end": 60.52
+ },
+ {
+  "word": "funny,",
+  "start": 60.52,
+  "end": 60.74
+ },
+ {
+  "word": "because",
+  "start": 61.1,
+  "end": 61.38
+ },
+ {
+  "word": "it",
+  "start": 61.38,
+  "end": 61.52
+ },
+ {
+  "word": "wasn't",
+  "start": 61.52,
+  "end": 61.82
+ },
+ {
+  "word": "even",
+  "start": 61.82,
+  "end": 62.04
+ },
+ {
+  "word": "a",
+  "start": 62.04,
+  "end": 62.22
+ },
+ {
+  "word": "hyphen.",
+  "start": 62.22,
+  "end": 62.62
+ },
+ {
+  "word": "It",
+  "start": 62.94,
+  "end": 63.04
+ },
+ {
+  "word": "was",
+  "start": 63.04,
+  "end": 63.14
+ },
+ {
+  "word": "a",
+  "start": 63.14,
+  "end": 63.3
+ },
+ {
+  "word": "line",
+  "start": 63.3,
+  "end": 63.5
+ },
+ {
+  "word": "on",
+  "start": 63.5,
+  "end": 63.72
+ },
+ {
+  "word": "top.",
+  "start": 63.72,
+  "end": 63.92
+ }
+]
