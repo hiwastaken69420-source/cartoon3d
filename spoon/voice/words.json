@@ -247,98 +247,98 @@
  },
  {
   "word": "A",
-  "start": 13.634,
-  "end": 13.874,
+  "start": 13.611,
+  "end": 13.851,
   "chunk": 3
  },
  {
   "word": "spoon.",
-  "start": 13.874,
-  "end": 14.194,
+  "start": 13.851,
+  "end": 14.091,
   "chunk": 3
  },
  {
   "word": "Everyone",
-  "start": 14.834,
-  "end": 15.074,
+  "start": 14.531,
+  "end": 14.751,
   "chunk": 3
  },
  {
-  "word": "laughed,",
-  "start": 15.074,
-  "end": 15.434,
+  "word": "laughed.",
+  "start": 14.751,
+  "end": 15.071,
   "chunk": 3
  },
  {
-  "word": "even",
-  "start": 15.914,
-  "end": 16.034,
+  "word": "Even",
+  "start": 15.571,
+  "end": 15.691,
   "chunk": 3
  },
  {
   "word": "Riven.",
-  "start": 16.034,
-  "end": 16.314,
+  "start": 15.691,
+  "end": 15.971,
   "chunk": 3
  },
  {
   "word": "Then",
-  "start": 16.855,
-  "end": 17.175,
+  "start": 16.72,
+  "end": 17.14,
   "chunk": 4
  },
  {
   "word": "an",
-  "start": 17.175,
-  "end": 17.255,
+  "start": 17.14,
+  "end": 17.22,
   "chunk": 4
  },
  {
   "word": "old",
-  "start": 17.255,
-  "end": 17.455,
+  "start": 17.22,
+  "end": 17.38,
   "chunk": 4
  },
  {
   "word": "blacksmith",
-  "start": 17.455,
-  "end": 17.835,
+  "start": 17.38,
+  "end": 17.76,
   "chunk": 4
  },
  {
   "word": "told",
-  "start": 17.835,
-  "end": 18.015,
+  "start": 17.76,
+  "end": 17.92,
   "chunk": 4
  },
  {
   "word": "me",
-  "start": 18.015,
-  "end": 18.175,
+  "start": 17.92,
+  "end": 18.04,
   "chunk": 4
  },
  {
   "word": "something",
-  "start": 18.175,
-  "end": 18.335,
+  "start": 18.04,
+  "end": 18.2,
   "chunk": 4
  },
  {
   "word": "I",
-  "start": 18.335,
-  "end": 18.515,
+  "start": 18.2,
+  "end": 18.38,
   "chunk": 4
  },
  {
   "word": "never",
-  "start": 18.515,
-  "end": 18.675,
+  "start": 18.38,
+  "end": 18.52,
   "chunk": 4
  },
  {
   "word": "forgot.",
-  "start": 18.675,
-  "end": 19.015,
+  "start": 18.52,
+  "end": 18.8,
   "chunk": 4
  },
  {
@@ -457,98 +457,98 @@
  },
  {
   "word": "Year",
-  "start": 25.097,
-  "end": 25.517,
+  "start": 24.964,
+  "end": 25.384,
   "chunk": 11
  },
  {
   "word": "by",
-  "start": 25.517,
-  "end": 25.677,
+  "start": 25.384,
+  "end": 25.524,
   "chunk": 11
  },
  {
   "word": "year,",
-  "start": 25.677,
-  "end": 25.997,
+  "start": 25.524,
+  "end": 25.804,
   "chunk": 11
  },
  {
   "word": "I",
-  "start": 26.257,
-  "end": 26.457,
+  "start": 26.004,
+  "end": 26.144,
   "chunk": 11
  },
  {
   "word": "could",
-  "start": 26.457,
-  "end": 26.597,
+  "start": 26.144,
+  "end": 26.244,
   "chunk": 11
  },
  {
   "word": "summon",
-  "start": 26.597,
-  "end": 26.817,
+  "start": 26.244,
+  "end": 26.424,
   "chunk": 11
  },
  {
   "word": "more",
-  "start": 26.817,
-  "end": 27.117,
+  "start": 26.424,
+  "end": 26.624,
   "chunk": 11
  },
  {
   "word": "spoons.",
-  "start": 27.117,
-  "end": 27.617,
+  "start": 26.624,
+  "end": 27.084,
   "chunk": 11
  },
  {
   "word": "Five,",
-  "start": 28.277,
-  "end": 28.357,
+  "start": 27.584,
+  "end": 27.684,
   "chunk": 11
  },
  {
   "word": "twenty,",
-  "start": 28.657,
-  "end": 28.957,
+  "start": 28.024,
+  "end": 28.224,
   "chunk": 11
  },
  {
   "word": "a",
-  "start": 29.397,
-  "end": 29.477,
+  "start": 28.544,
+  "end": 28.624,
   "chunk": 11
  },
  {
   "word": "hundred.",
-  "start": 29.477,
-  "end": 29.757,
+  "start": 28.624,
+  "end": 28.804,
   "chunk": 11
  },
  {
   "word": "Then",
-  "start": 30.217,
-  "end": 30.317,
+  "start": 29.224,
+  "end": 29.304,
   "chunk": 11
  },
  {
   "word": "I",
-  "start": 30.317,
-  "end": 30.437,
+  "start": 29.304,
+  "end": 29.424,
   "chunk": 11
  },
  {
   "word": "stopped",
-  "start": 30.437,
-  "end": 30.637,
+  "start": 29.424,
+  "end": 29.604,
   "chunk": 11
  },
  {
   "word": "counting.",
-  "start": 30.637,
-  "end": 30.977,
+  "start": 29.604,
+  "end": 29.904,
   "chunk": 11
  },
  {
@@ -648,285 +648,315 @@
   "chunk": 7
  },
  {
+  "word": "I",
+  "start": 36.945,
+  "end": 37.205,
+  "chunk": 18
+ },
+ {
+  "word": "saw",
+  "start": 37.205,
+  "end": 37.385,
+  "chunk": 18
+ },
+ {
   "word": "Riven",
-  "start": 36.938,
-  "end": 37.378,
-  "chunk": 15
+  "start": 37.385,
+  "end": 37.665,
+  "chunk": 18
  },
  {
-  "word": "hit",
-  "start": 37.378,
-  "end": 37.518,
-  "chunk": 15
+  "word": "fall.",
+  "start": 37.665,
+  "end": 37.945,
+  "chunk": 18
  },
  {
-  "word": "the",
-  "start": 37.518,
-  "end": 37.638,
-  "chunk": 15
- },
- {
-  "word": "ground.",
-  "start": 37.638,
-  "end": 37.918,
-  "chunk": 15
+  "word": "The",
+  "start": 38.445,
+  "end": 38.545,
+  "chunk": 18
  },
  {
   "word": "Knights",
-  "start": 38.618,
-  "end": 38.658,
-  "chunk": 15
+  "start": 38.545,
+  "end": 38.725,
+  "chunk": 18
  },
  {
-  "word": "dropped",
-  "start": 38.658,
-  "end": 38.898,
-  "chunk": 15
- },
- {
-  "word": "all",
-  "start": 38.898,
-  "end": 39.098,
-  "chunk": 15
+  "word": "fell",
+  "start": 38.725,
+  "end": 38.945,
+  "chunk": 18
  },
  {
   "word": "around",
-  "start": 39.098,
-  "end": 39.298,
-  "chunk": 15
+  "start": 38.945,
+  "end": 39.185,
+  "chunk": 18
  },
  {
   "word": "me.",
-  "start": 39.298,
-  "end": 39.578,
-  "chunk": 15
+  "start": 39.185,
+  "end": 39.405,
+  "chunk": 18
+ },
+ {
+  "word": "I",
+  "start": 39.745,
+  "end": 39.845,
+  "chunk": 18
+ },
+ {
+  "word": "was",
+  "start": 39.845,
+  "end": 39.945,
+  "chunk": 18
+ },
+ {
+  "word": "the",
+  "start": 39.945,
+  "end": 40.045,
+  "chunk": 18
+ },
+ {
+  "word": "only",
+  "start": 40.045,
+  "end": 40.225,
+  "chunk": 18
+ },
+ {
+  "word": "one",
+  "start": 40.225,
+  "end": 40.445,
+  "chunk": 18
+ },
+ {
+  "word": "left",
+  "start": 40.445,
+  "end": 40.605,
+  "chunk": 18
+ },
+ {
+  "word": "standing.",
+  "start": 40.605,
+  "end": 40.945,
+  "chunk": 18
  },
  {
   "word": "Everyone",
-  "start": 40.098,
-  "end": 40.258,
-  "chunk": 15
- },
- {
-  "word": "ran.",
-  "start": 40.258,
-  "end": 40.618,
-  "chunk": 15
- },
- {
-  "word": "Everyone",
-  "start": 41.314,
-  "end": 41.754,
+  "start": 41.418,
+  "end": 41.898,
   "chunk": 8
  },
  {
-  "word": "laughed",
-  "start": 41.754,
-  "end": 42.094,
+  "word": "laughed.",
+  "start": 41.898,
+  "end": 42.238,
   "chunk": 8
  },
  {
-  "word": "again",
-  "start": 42.094,
-  "end": 42.554,
+  "word": "Again.",
+  "start": 42.618,
+  "end": 42.818,
   "chunk": 8
  },
  {
   "word": "Smoke",
-  "start": 42.771,
-  "end": 43.171,
+  "start": 42.971,
+  "end": 43.371,
   "chunk": 16
  },
  {
   "word": "everywhere.",
-  "start": 43.171,
-  "end": 43.551,
+  "start": 43.371,
+  "end": 43.751,
   "chunk": 16
  },
  {
   "word": "My",
-  "start": 43.831,
-  "end": 43.931,
+  "start": 44.031,
+  "end": 44.131,
   "chunk": 16
  },
  {
   "word": "heart",
-  "start": 43.931,
-  "end": 44.111,
+  "start": 44.131,
+  "end": 44.311,
   "chunk": 16
  },
  {
   "word": "pounding.",
-  "start": 44.111,
-  "end": 44.411,
+  "start": 44.311,
+  "end": 44.611,
   "chunk": 16
  },
  {
   "word": "I",
-  "start": 44.791,
-  "end": 44.811,
+  "start": 44.991,
+  "end": 45.011,
   "chunk": 16
  },
  {
   "word": "raised",
-  "start": 44.811,
-  "end": 44.991,
-  "chunk": 16
- },
- {
-  "word": "one",
-  "start": 44.991,
+  "start": 45.011,
   "end": 45.191,
   "chunk": 16
  },
  {
-  "word": "hand.",
+  "word": "one",
   "start": 45.191,
-  "end": 45.451,
+  "end": 45.391,
+  "chunk": 16
+ },
+ {
+  "word": "hand.",
+  "start": 45.391,
+  "end": 45.651,
   "chunk": 16
  },
  {
   "word": "But",
-  "start": 45.92,
-  "end": 46.26,
+  "start": 46.12,
+  "end": 46.46,
   "chunk": 9
  },
  {
   "word": "spoons",
-  "start": 46.26,
-  "end": 46.62,
+  "start": 46.46,
+  "end": 46.82,
   "chunk": 9
  },
  {
   "word": "aren't",
-  "start": 46.62,
-  "end": 46.86,
+  "start": 46.82,
+  "end": 47.06,
   "chunk": 9
  },
  {
   "word": "magic,",
-  "start": 46.86,
-  "end": 47.16,
+  "start": 47.06,
+  "end": 47.36,
   "chunk": 9
  },
  {
   "word": "they're",
-  "start": 47.46,
-  "end": 47.58,
+  "start": 47.66,
+  "end": 47.78,
   "chunk": 9
  },
  {
   "word": "metal.",
-  "start": 47.58,
-  "end": 47.8,
+  "start": 47.78,
+  "end": 48.0,
   "chunk": 9
  },
  {
   "word": "10,000",
-  "start": 48.234,
-  "end": 48.914,
+  "start": 48.384,
+  "end": 49.064,
   "chunk": 17
  },
  {
   "word": "spoons",
-  "start": 48.914,
-  "end": 49.214,
+  "start": 49.064,
+  "end": 49.364,
   "chunk": 17
  },
  {
   "word": "dove",
-  "start": 49.214,
-  "end": 49.374,
+  "start": 49.364,
+  "end": 49.524,
   "chunk": 17
  },
  {
   "word": "from",
-  "start": 49.374,
-  "end": 49.534,
+  "start": 49.524,
+  "end": 49.684,
   "chunk": 17
  },
  {
   "word": "the",
-  "start": 49.534,
-  "end": 49.634,
+  "start": 49.684,
+  "end": 49.784,
   "chunk": 17
  },
  {
   "word": "sky,",
-  "start": 49.634,
-  "end": 49.894,
+  "start": 49.784,
+  "end": 50.044,
   "chunk": 17
  },
  {
   "word": "ripping",
-  "start": 50.174,
-  "end": 50.314,
+  "start": 50.324,
+  "end": 50.464,
   "chunk": 17
  },
  {
   "word": "off",
-  "start": 50.314,
-  "end": 50.494,
+  "start": 50.464,
+  "end": 50.644,
   "chunk": 17
  },
  {
   "word": "his",
-  "start": 50.494,
-  "end": 50.634,
+  "start": 50.644,
+  "end": 50.784,
   "chunk": 17
  },
  {
   "word": "armor",
-  "start": 50.634,
-  "end": 50.814,
+  "start": 50.784,
+  "end": 50.964,
   "chunk": 17
  },
  {
   "word": "piece",
-  "start": 50.814,
-  "end": 51.034,
+  "start": 50.964,
+  "end": 51.184,
   "chunk": 17
  },
  {
   "word": "by",
-  "start": 51.034,
-  "end": 51.194,
+  "start": 51.184,
+  "end": 51.344,
   "chunk": 17
  },
  {
   "word": "piece,",
-  "start": 51.194,
-  "end": 51.474,
+  "start": 51.344,
+  "end": 51.624,
   "chunk": 17
  },
  {
   "word": "until",
-  "start": 51.614,
-  "end": 51.854,
+  "start": 51.764,
+  "end": 52.004,
   "chunk": 17
  },
  {
   "word": "the",
-  "start": 51.854,
-  "end": 51.974,
+  "start": 52.004,
+  "end": 52.124,
   "chunk": 17
  },
  {
   "word": "Hollow",
-  "start": 51.974,
-  "end": 52.114,
+  "start": 52.124,
+  "end": 52.264,
   "chunk": 17
  },
  {
   "word": "King",
-  "start": 52.114,
-  "end": 52.354,
+  "start": 52.264,
+  "end": 52.504,
   "chunk": 17
  },
  {
   "word": "shattered.",
-  "start": 52.354,
-  "end": 52.634,
+  "start": 52.504,
+  "end": 52.784,
   "chunk": 17
  },
  {

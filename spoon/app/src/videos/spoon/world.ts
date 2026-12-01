@@ -1083,7 +1083,7 @@ export class World {
         }
       } else {
         // the tornado: grows from 300 to 2400 spoons
-        const t = ramp(f, 905, 955), count = Math.floor(300 + t * 2100);
+        const t = ramp(f, 876, 935), count = Math.floor(300 + t * 2100);
         for (let i = 0; i < count; i++) {
           const hgt = hash(i) * (2.2 + t * 4.5), r = 1.0 + hgt * 0.45 + hash(i + 3) * 0.5;
           const a = hash(i + 7) * Math.PI * 2 + f * (0.22 - hgt * 0.015);

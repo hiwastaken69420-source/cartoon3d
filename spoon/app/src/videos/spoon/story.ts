@@ -44,15 +44,15 @@ export const SHOTS: ShotDef[] = [
   { id: 10, a: 490, b: 560, light: "rain", set: "alley", cInf: 3 },      // rain, Maren arrives with an umbrella
   { id: 11, a: 560, b: 675, light: "rain", set: "alley", cInf: 6 },      // "a weak power isn't weak"
   { id: 12, a: 675, b: 760, light: "summer", set: "yard", cInf: 4 },     // 1 spoon
-  { id: 13, a: 760, b: 858, light: "summer", set: "yard", cInf: 4 },     // 5
-  { id: 14, a: 858, b: 880, light: "autumn", set: "yard", cInf: 4 },     // 20
-  { id: 15, a: 880, b: 905, light: "winter", set: "yard", cInf: 6 },     // bandaged hands, 100
-  { id: 16, a: 905, b: 960, light: "spring", set: "yard", cInf: 3 },     // tornado, five years older
+  { id: 13, a: 760, b: 838, light: "summer", set: "yard", cInf: 4 },     // 5
+  { id: 14, a: 838, b: 855, light: "autumn", set: "yard", cInf: 4 },     // 20
+  { id: 15, a: 855, b: 876, light: "winter", set: "yard", cInf: 6 },     // bandaged hands, 100
+  { id: 16, a: 876, b: 960, light: "spring", set: "yard", cInf: 3 },     // tornado, five years older
   { id: 17, a: 960, b: 1030, light: "storm", set: "town", cInf: 1.5 },   // sky goes dark, the Hollow King
   { id: 18, a: 1030, b: 1110, light: "storm", set: "town", cInf: 2 },    // fire, ice, lightning: absorbed
   { id: 19, a: 1110, b: 1240, light: "storm", set: "town", cInf: 3.5 },  // knights fall, Riven collapses, Kai walks in
-  { id: 20, a: 1240, b: 1376, light: "storm", set: "town", cInf: 5 },    // "the spoon kid?!" - silence - hand up
-  { id: 21, a: 1376, b: 1450, light: "storm", set: "town", cInf: 1.5 },  // 10,000 spoons fill the sky
+  { id: 20, a: 1240, b: 1382, light: "storm", set: "town", cInf: 5 },    // "the spoon kid?!" - silence - hand up
+  { id: 21, a: 1382, b: 1450, light: "storm", set: "town", cInf: 1.5 },  // 10,000 spoons fill the sky
   { id: 22, a: 1450, b: 1570, light: "storm", set: "town", cInf: 2 },    // they shred the armor
   { id: 23, a: 1570, b: 1608, light: "break", set: "town", cInf: 2 },    // the Hollow King shatters, the sky breaks
   { id: 24, a: 1608, b: 1690, light: "golden", set: "town", cInf: 6 },   // "...Spoon?" Kai smiles
@@ -70,7 +70,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
   return [{ id: s.id, alpha: 1 }];
 };
 /** white flashes (video frames) */
-export const FLASHES: [number, number][] = [[154, 3], [226, 4], [1570, 8], [1376, 4]];
+export const FLASHES: [number, number][] = [[154, 3], [226, 4], [1570, 8], [1382, 4]];
 
 // ---------------- key story beats (frames) ----------------
 export const EV = {
@@ -78,8 +78,8 @@ export const EV = {
   laugh: 444, rivenTurn: 470,
   marenIn: 496, umbrella: 545, hand: 600,
   darken: 962, king: 985, fire: 1060, ice: 1070, bolt: 1086,
-  fall: 1152, rivenDown: 1110, kaiWalk: 1191, spoonKid: 1236, raise: 1335,
-  summon: 1376, dive: 1450, shred: 1478, shatter: 1570, sun: 1582,
+  fall: 1152, rivenDown: 1110, kaiWalk: 1191, spoonKid: 1236, raise: 1345,
+  summon: 1382, dive: 1450, shred: 1478, shatter: 1570, sun: 1582,
   whisper: 1612, smile: 1648, catch: 1716,
 };
 
@@ -111,15 +111,15 @@ const CAMS: Record<number, K[]> = {
   10: [{ f: 490, pos: [A[0] + 7.5, 2.6, A[2] + 8.5], look: [A[0], 0.9, A[2]], fov: 40 }, { f: 560, pos: [A[0] + 5.2, 2.0, A[2] + 6.0], look: [A[0], 1.1, A[2]], fov: 40 }],
   11: [{ f: 560, pos: [A[0] - 2.4, 1.35, A[2] + 2.3], look: [A[0] + 0.5, 1.4, A[2] + 0.3], fov: 40 }, { f: 675, pos: [A[0] - 2.1, 1.38, A[2] + 2.1], look: [A[0] + 0.55, 1.45, A[2] + 0.3], fov: 37 }],
   12: [{ f: 675, pos: [Y[0] + 1.2, 1.3, Y[2] + 3.6], look: [Y[0], 1.3, Y[2]], fov: 40 }, { f: 760, pos: [Y[0] + 0.8, 1.3, Y[2] + 2.9], look: [Y[0], 1.35, Y[2]], fov: 38 }],
-  13: [{ f: 760, pos: [Y[0] - 3.6, 1.6, Y[2] + 3.4], look: [Y[0], 1.4, Y[2]], fov: 40 }, { f: 858, pos: [Y[0] - 2.6, 1.5, Y[2] + 3.6], look: [Y[0], 1.4, Y[2]], fov: 40 }],
-  14: [{ f: 858, pos: [Y[0] + 4.4, 2.1, Y[2] + 4.7], look: [Y[0], 1.5, Y[2]], fov: 42 }, { f: 880, pos: [Y[0] + 4.0, 2.0, Y[2] + 5.0], look: [Y[0], 1.5, Y[2]], fov: 42 }],
-  15: [{ f: 880, pos: [Y[0] + 1.0, 1.25, Y[2] + 2.5], look: [Y[0], 1.1, Y[2] + 0.4], fov: 42 }, { f: 905, pos: [Y[0] + 0.85, 1.28, Y[2] + 2.4], look: [Y[0], 1.12, Y[2] + 0.4], fov: 41 }],
-  16: [{ f: 905, pos: [Y[0] + 6.5, 1.2, Y[2] + 4.0], look: [Y[0], 2.0, Y[2]], fov: 44 }, { f: 960, pos: [Y[0] - 3.0, 2.6, Y[2] + 7.0], look: [Y[0], 2.4, Y[2]], fov: 46 }],
+  13: [{ f: 760, pos: [Y[0] - 3.6, 1.6, Y[2] + 3.4], look: [Y[0], 1.4, Y[2]], fov: 40 }, { f: 838, pos: [Y[0] - 2.7, 1.5, Y[2] + 3.6], look: [Y[0], 1.4, Y[2]], fov: 40 }],
+  14: [{ f: 838, pos: [Y[0] + 4.4, 2.1, Y[2] + 4.7], look: [Y[0], 1.5, Y[2]], fov: 42 }, { f: 855, pos: [Y[0] + 4.1, 2.0, Y[2] + 4.95], look: [Y[0], 1.5, Y[2]], fov: 42 }],
+  15: [{ f: 855, pos: [Y[0] + 1.0, 1.25, Y[2] + 2.5], look: [Y[0], 1.1, Y[2] + 0.4], fov: 42 }, { f: 876, pos: [Y[0] + 0.85, 1.28, Y[2] + 2.4], look: [Y[0], 1.12, Y[2] + 0.4], fov: 41 }],
+  16: [{ f: 876, pos: [Y[0] + 6.5, 1.2, Y[2] + 4.0], look: [Y[0], 2.0, Y[2]], fov: 44 }, { f: 960, pos: [Y[0] - 3.0, 2.6, Y[2] + 7.0], look: [Y[0], 2.4, Y[2]], fov: 46 }],
   17: [{ f: 960, pos: [1.0, 1.2, 12.5], look: [0, 6, -22], fov: 48 }, { f: 1030, pos: [0.8, 1.0, 10.5], look: [0, 9, -22], fov: 50 }],
   18: [{ f: 1030, pos: [-11, 3.2, 9], look: [0, 6.5, -22], fov: 46 }, { f: 1110, pos: [-9, 2.8, 6], look: [0, 7, -22], fov: 48 }],
   19: [{ f: 1110, pos: [-0.5, 1.3, -3.0], look: [-2.2, 1.0, 1.4], fov: 42 }, { f: 1150, pos: [-0.6, 1.2, -2.7], look: [-2.2, 0.7, 1.8], fov: 42 }, { f: 1151, pos: [9.5, 2.6, 0.5], look: [-2, 1.0, -8.5], fov: 44 }, { f: 1190, pos: [8.8, 2.4, -0.5], look: [-2, 0.8, -8.5], fov: 44 }, { f: 1191, pos: [0.4, 1.8, 13.4], look: [0, 1.4, 4], fov: 40 }, { f: 1240, pos: [0.3, 1.7, 12.2], look: [0, 1.4, 3.5], fov: 40 }],
-  20: [{ f: 1240, pos: [-1.2, 1.7, 0.8], look: [0, 1.65, 3.9], fov: 40 }, { f: 1320, pos: [-0.8, 1.72, 1.6], look: [0, 1.75, 3.9], fov: 36 }, { f: 1376, pos: [-0.5, 1.75, 2.2], look: [0, 1.9, 3.9], fov: 34 }],
-  21: [{ f: 1376, pos: [1.5, 0.7, 7.2], look: [0, 13, -8], fov: 64 }, { f: 1450, pos: [2.0, 0.8, 8.4], look: [0, 15, -12], fov: 66 }],
+  20: [{ f: 1240, pos: [-1.2, 1.7, 0.8], look: [0, 1.65, 3.9], fov: 40 }, { f: 1325, pos: [-0.8, 1.72, 1.6], look: [0, 1.75, 3.9], fov: 36 }, { f: 1382, pos: [-0.5, 1.75, 2.2], look: [0, 1.9, 3.9], fov: 34 }],
+  21: [{ f: 1382, pos: [1.5, 0.7, 7.2], look: [0, 13, -8], fov: 64 }, { f: 1450, pos: [2.0, 0.8, 8.4], look: [0, 15, -12], fov: 66 }],
   22: [{ f: 1450, pos: [-16, 6, 4], look: [0, 7, -22], fov: 50 }, { f: 1570, pos: [-13, 5.4, -1], look: [0, 7, -22], fov: 50 }],
   23: [{ f: 1570, pos: [2, 2.2, 14], look: [0, 6, -22], fov: 50 }, { f: 1608, pos: [1.6, 2.4, 12.5], look: [0, 7, -22], fov: 50 }],
   24: [{ f: 1608, pos: [-0.85, 1.05, 2.0], look: [-2.2, 0.98, 1.4], fov: 42 }, { f: 1644, pos: [-0.9, 1.05, 1.95], look: [-2.2, 1.0, 1.4], fov: 40 }, { f: 1645, pos: [0.9, 1.75, 6.3], look: [0.1, 1.7, 3.9], fov: 34 }, { f: 1690, pos: [0.9, 1.75, 6.1], look: [0.1, 1.7, 3.9], fov: 34 }],

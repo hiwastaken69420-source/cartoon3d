@@ -113,12 +113,12 @@ const Caption: React.FC<{ F: number }> = ({ F }) => {
   );
 };
 /** game-style counter during the training montage */
-const COUNTS: [number, number, number, string, number][] = [[675, 760, 1, "SUMMER", 1], [760, 858, 5, "SUMMER", 2], [858, 880, 20, "AUTUMN", 3], [880, 905, 100, "WINTER", 4], [905, 960, 9999, "SPRING", 5]];
+const COUNTS: [number, number, number, string, number][] = [[675, 760, 1, "SUMMER", 1], [760, 838, 5, "SUMMER", 2], [838, 855, 20, "AUTUMN", 3], [855, 876, 100, "WINTER", 4], [876, 960, 9999, "SPRING", 5]];
 const Counter: React.FC<{ F: number }> = ({ F }) => {
   const c = COUNTS.find(([a, z]) => F >= a && F < z);
   if (!c) return null;
   const pop = 1 + 0.25 * (1 - Math.min(1, (F - c[0]) / 6));
-  const n = c[2] === 9999 ? Math.floor(100 + Math.min(1, (F - 905) / 50) ** 2 * 2300).toLocaleString("en-US") : String(c[2]);
+  const n = c[2] === 9999 ? Math.floor(100 + Math.min(1, (F - 876) / 60) ** 2 * 2300).toLocaleString("en-US") : String(c[2]);
   const yr = c[4];
   return (
     <div style={{ position: "absolute", top: 210, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, fontFamily: "CapMontserrat, Montserrat, 'Arial Black', sans-serif", fontWeight: 800 }}>
