@@ -1,12 +1,12 @@
 # Place the chosen takes on the script timecodes (no squeezing) -> voice/voice.wav (48k) + voice/words.json (absolute s)
 import json, os, subprocess, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; DUR = 60.0
-PICK = {0: (2, 0.35), 1: (2, 4.3), 2: (1, 10.35), 3: (1, 13.75), 4: (2, 16.4), 5: (1, 19.1), 6: (2, 23.0),
-        7: (2, 32.4), 8: (2, 41.0), 9: (1, 45.55), 10: (2, 53.7)}   # chunk: (take, start s)
+PICK = {0: (2, 0.2), 1: (1, 3.6), 2: (1, 10.25), 3: (2, 13.75), 4: (2, 17.0), 5: (2, 19.8), 6: (1, 23.0),
+        7: (1, 32.4), 8: (1, 41.0), 9: (1, 45.55), 10: (2, 53.6)}   # chunk: (take, start s)
 chk = json.load(open(os.path.join(H, "check.json")))
 out = np.zeros(int(DUR * SR), np.float32); words = []
 for k, (t, at) in sorted(PICK.items()):
-    f = os.path.join(H, "takes", f"c{k}_t{t}.mp3")
+    f = os.path.join(H, "takes_c", f"c{k}_t{t}.mp3")  # user picked the "Roblox" voice (sample C)
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
     e = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max()); lead = max(0, e[0] - int(0.03 * SR)) / SR
     a = a[int(lead * SR):]

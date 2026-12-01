@@ -16,22 +16,25 @@ import { FLASHES, FREEZE, Light, TOTAL, layersAt, shotById, storyF, ramp, smooth
 
 export const SPOON_FRAMES = TOTAL;
 
+// natural game-render grades (gentle S, light warmth): the reference look, not the inked cartoon grade
+const NAT: GradeParams = { ky: [0, 0.085, 0.235, 0.505, 0.775, 0.93, 1], sat: [1.02, 1.08, 1.0], tintS: [0.012, 0.004], tintM: [0, 0.004], tintH: [-0.008, 0.008], vig: [0.22, 0.4] };
+const NAT_WARM: GradeParams = { ...NAT, sat: [1.04, 1.1, 1.02], tintS: [0.02, 0.006], tintM: [-0.006, 0.012], tintH: [-0.018, 0.016], vig: [0.26, 0.38] };
 const GRADE_OF: Record<Light, GradeParams> = {
-  golden: GRADES.golden, break: GRADES.golden, autumn: GRADES.golden,
-  summer: GRADES.day, spring: GRADES.day, winter: { ...GRADES.day, tintS: [0.05, -0.01], vig: [0.28, 0.38] },
-  rain: GRADES.dawn,
+  golden: NAT_WARM, break: NAT_WARM, autumn: NAT_WARM,
+  summer: NAT, spring: NAT, winter: { ...NAT, tintS: [0.03, -0.01] },
+  rain: { ...NAT, ky: [0, 0.07, 0.21, 0.48, 0.76, 0.92, 1], tintS: [0.04, -0.01], tintM: [0.01, -0.005], vig: [0.32, 0.36] },
   storm: { ky: [0, 0.06, 0.2, 0.5, 0.82, 0.96, 1], sat: [1.1, 1.2, 1.1], tintS: [0.06, 0.03], tintM: [0.015, 0.01], tintH: [-0.01, 0.01], vig: [0.42, 0.34] },
 };
 
 const makeBloom = () => {
-  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.55, luminanceThreshold: 0.88, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
+  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.35, luminanceThreshold: 0.92, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass; const setSize = mip.setSize.bind(mip);
   mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
   return b;
 };
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean };
-const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+const toggles = (): PostToggles => ({ ink: false, lens: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 const Inner: React.FC<{ id: number }> = ({ id }) => {
   const f = storyF(useCurrentFrame());
@@ -60,6 +63,8 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   const shot = shotById(id);
   const target = world.update(id, f, cam, scene);
   noInkFallback(world.root);
+  (globalThis as unknown as { __ovl?: number }).__ovl = (getInputProps() as { ovlD?: number }).ovlD ?? 0.8;
+  if ((getInputProps() as { overlap?: boolean }).overlap) for (const m of world.overlaps(f)) console.error("OVERLAP " + m);
   cam.getWorldDirection(fwd);
   fpt.copy(target);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
@@ -104,7 +109,7 @@ const Caption: React.FC<{ F: number }> = ({ F }) => {
   const pop = 1 + 0.12 * (1 - Math.min(1, (F - c[0]) / 4));
   return (
     <div style={{ position: "absolute", left: 40, right: 40, top: 1344 - 42, textAlign: "center", fontFamily: "CapMontserrat, Montserrat, 'Arial Black', sans-serif",
-      fontWeight: 800, fontSize: spoon ? 76 : 63, lineHeight: "84px", letterSpacing: "-0.5px", color: spoon ? "#ffe14a" : "#ffffff", textShadow: OUTLINE(spoon ? 4.4 : 3.8), whiteSpace: "nowrap", transform: `scale(${pop})` }}>{c[2]}</div>
+      fontWeight: 800, fontSize: spoon ? 60 : 50, lineHeight: "70px", letterSpacing: "0px", color: spoon ? "#ffe14a" : "#ffffff", textShadow: OUTLINE(spoon ? 3.4 : 2.8), whiteSpace: "nowrap", transform: `scale(${pop})` }}>{c[2]}</div>
   );
 };
 /** game-style counter during the training montage */

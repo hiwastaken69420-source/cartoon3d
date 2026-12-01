@@ -5,7 +5,7 @@ CH = [l.strip() for l in open(os.path.join(H, "..", "narration_chunks.txt")) if 
 NUM = {"12th": "twelfth", "5": "five", "100": "a hundred"}
 tok = lambda t: [NUM.get(w, w) for w in re.findall(r"[a-z0-9']+", t.lower().replace("-", " "))]
 m = WhisperModel("small.en", device="cpu", compute_type="int8"); res = {}
-for f in sorted(glob.glob(os.path.join(H, "takes", "*.mp3"))):
+for f in sorted(glob.glob(os.path.join(H, "takes_c", "*.mp3"))):
     k = int(re.search(r"c(\d+)_", f).group(1))
     a = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout, np.float32)
     segs, _ = m.transcribe(a, word_timestamps=True, beam_size=5)

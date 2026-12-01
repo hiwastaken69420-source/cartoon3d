@@ -245,6 +245,26 @@ def sfx():
     place(S, clink(R, f0=3500) * 0.8, 57.22)
     return S[:, :N]
 
+def sfx_light():
+    """the reference's style: only a few key hits under the voice + music (user: some SFX, not a lot)"""
+    S = np.zeros((2, N + ns(4)))
+    place(S, shimmer(0.8, 40, 2500, 9000, vel=0.5), 5.1)                                         # light
+    place(S, pan(whoosh(0.8, R, peak=0.12, f_lo=120, f_hi=700, width=1.2, tail=0.4) * 0.9, -0.2), 5.5)   # shadow
+    place(S, thunder(2.0, 0.8), 7.5); place(S, zap(1.0, 0.7), 7.52)                             # lightning
+    t = tt(0.55); place(S, np.sin(np.cumsum(TAU * (900 * np.exp(-t / 0.15) + 60) / SR)) * np.exp(-t / 0.25) * 0.5, 12.68)  # fizzle
+    place(S, pan(glock(m2f(96), 0.9, R, dur=0.8) * 0.7, 0.1), 13.33); place(S, clink(R, f0=3200) * 0.8, 13.33)            # plink
+    for k in range(8): place(S, pan(laugh(R, R.uniform(140, 260), R.uniform(1.0, 1.5)) * 0.25, R.uniform(-0.9, 0.9)), 14.85 + R.uniform(0, 0.6))
+    rn = rain(7.0); e = np.clip(np.minimum(tt(7.0) / 0.5, (7.0 - tt(7.0)) / 0.6), 0, 1); place(S, rn * e[None, :] * 0.35, 16.3)
+    for tm in [22.5, 24.17, 25.83, 27.67, 29.33]: place(S, whoosh(0.45, R, peak=0.12, f_lo=600, f_hi=4000) * 0.35, tm - 0.05)
+    place(S, thunder(3.0, 0.9), 32.15)                                                         # the King
+    place(S, pan(fire_whoosh(1.0) * 0.6, -0.4), 35.3); place(S, pan(whoosh(0.6, R, peak=0.15, f_lo=2000, f_hi=8000) * 0.5, 0.4), 35.7)
+    place(S, zap(0.9, 0.7), 36.2)
+    place(S, boom(1.0, 3.0), 45.2); place(S, clinks(2.0, 160, 0.18, env=lambda u: min(1, u * 3)), 45.25)  # the summon
+    place(S, whoosh(1.6, R, peak=0.5, f_lo=400, f_hi=5000, width=1.0) * 0.6, 47.2)
+    place(S, boom(1.1, 3.0), 50.5); t = tt(2.0); place(S, widen(hp(R.standard_normal(len(t)), 2500) * np.exp(-t / 0.4) * 0.5, R), 50.5)  # shatter
+    place(S, pan(glock(m2f(98), 0.7, R, dur=1.2) * 0.6, 0.0), 57.19)                            # the catch
+    return S[:, :N]
+
 # ======================================================== mix
 def limiter(x, ceil_db=-1.2, look=0.003, rel=0.08):
     c = dbg(ceil_db); n = x.shape[1]
@@ -277,14 +297,14 @@ def main():
         g = ndimage.uniform_filter1d(g, ns(0.12)); M *= g[None, :]
     else:
         log("score..."); M = score()
-    S = np.zeros((2, N))  # user: no sound effects, only the voiceover and the background music
+    S = sfx_light()  # user (revision 2): a few SFX like the reference, not a lot
     if not ext: ir = make_ir(1.6, 3, hf=1.3); M = 0.85 * M + 0.25 * convolve_st(M, ir)[:, :N]
     # speech envelope for ducking
     words = json.load(open(os.path.join(ROOT, "voice", "words.json")))
     duck = np.zeros(N)
     for w in words: duck[ns(max(0, w["start"] - 0.15)): ns(w["end"] + 0.25)] = 1
     duck = ndimage.uniform_filter1d(duck, ns(0.25))
-    M = M * dbg(vI - 9.0 - integrated(M)); S = S
+    M = M * dbg(vI - 9.0 - integrated(M)); S = S * dbg(vI - 13.0 - integrated(S))
     M = M * (1 - duck * (1 - dbg(-5)))[None, :]; S = S * (1 - duck * (1 - dbg(-2)))[None, :]
     mix = v + M + S
     mix *= dbg(-14.0 - integrated(mix)); mix = limiter(mix); mix *= dbg(-14.0 - integrated(mix)); mix = limiter(mix)

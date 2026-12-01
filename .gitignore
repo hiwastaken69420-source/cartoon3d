@@ -16,3 +16,7 @@ spoon/audio/soundtrack_preview.mp3
 spoon/audio/audio.log
 spoon/spoon-soundtrack-preview.mp3
 spoon/ref_dl/
+spoon/ref/
+spoon/*.mp3
+spoon/voice/samples/
+spoon/voice/takes_deep/
