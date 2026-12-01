@@ -70,9 +70,9 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
   fx.lens.cInf = shot.cInf;
   const g = fx.grade as unknown as { _l?: string };
-  const key = shot.light === "break" ? `break${Math.round(ramp(f, 1525, 1600) * 20)}` : shot.light;
+  const key = shot.light === "break" ? `break${Math.round(ramp(f, 1575, 1608) * 20)}` : shot.light;
   if (g._l !== key) {
-    if (shot.light === "break") fx.grade.set(GRADE_OF.storm, GRADE_OF.golden, smooth(ramp(f, 1525, 1600)));
+    if (shot.light === "break") fx.grade.set(GRADE_OF.storm, GRADE_OF.golden, smooth(ramp(f, 1575, 1608)));
     else fx.grade.set(GRADE_OF[shot.light]);
     g._l = key;
   }
@@ -113,13 +113,13 @@ const Caption: React.FC<{ F: number }> = ({ F }) => {
   );
 };
 /** game-style counter during the training montage */
-const COUNTS: [number, number, number, string][] = [[675, 725, 1, "SUMMER"], [725, 775, 5, "SUMMER"], [775, 830, 20, "AUTUMN"], [830, 880, 100, "WINTER"], [880, 960, 9999, "SPRING"]];
+const COUNTS: [number, number, number, string, number][] = [[675, 760, 1, "SUMMER", 1], [760, 858, 5, "SUMMER", 2], [858, 880, 20, "AUTUMN", 3], [880, 905, 100, "WINTER", 4], [905, 960, 9999, "SPRING", 5]];
 const Counter: React.FC<{ F: number }> = ({ F }) => {
   const c = COUNTS.find(([a, z]) => F >= a && F < z);
   if (!c) return null;
   const pop = 1 + 0.25 * (1 - Math.min(1, (F - c[0]) / 6));
-  const n = c[2] === 9999 ? Math.floor(100 + Math.min(1, (F - 880) / 70) ** 2 * 2300).toLocaleString("en-US") : String(c[2]);
-  const yr = Math.min(5, 1 + Math.floor((F - 675) / 57));
+  const n = c[2] === 9999 ? Math.floor(100 + Math.min(1, (F - 905) / 50) ** 2 * 2300).toLocaleString("en-US") : String(c[2]);
+  const yr = c[4];
   return (
     <div style={{ position: "absolute", top: 210, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, fontFamily: "CapMontserrat, Montserrat, 'Arial Black', sans-serif", fontWeight: 800 }}>
       <div style={{ background: "rgba(18,18,26,0.72)", border: "5px solid #ffffff", borderRadius: 26, padding: "10px 34px", fontSize: 64, color: "#fff", transform: `scale(${pop})`, boxShadow: "0 8px 0 rgba(0,0,0,0.35)" }}>

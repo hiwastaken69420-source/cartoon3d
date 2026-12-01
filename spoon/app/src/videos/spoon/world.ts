@@ -35,7 +35,7 @@ const blendLP = (a: LP, b: LP, t: number): LP => {
   }
   return o as unknown as LP;
 };
-export const lightAt = (light: Light, f: number): LP => (light === "break" ? blendLP(LP.storm, LP.golden, smooth(ramp(f, EV.sun - 10, 1600))) : LP[light]);
+export const lightAt = (light: Light, f: number): LP => (light === "break" ? blendLP(LP.storm, LP.golden, smooth(ramp(f, EV.sun - 10, 1608))) : LP[light]);
 
 // ---------------- painted textures ----------------
 const cvTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
@@ -344,7 +344,7 @@ export class World {
   }
   /** the city wall: a ring of crenellated curtain walls and round towers, with a gatehouse on the royal road */
   private cityWall() {
-    const R = 68, st = stoneMat("#a8a090", [8, 2]), roof = slateMat("#2e3a52", [2, 2]), n = 14;
+    const R = 70, st = stoneMat("#a8a090", [8, 2]), roof = slateMat("#2e3a52", [2, 2]), n = 14;
     for (let i = 0; i < n; i++) {
       const a0 = (i / n) * Math.PI * 2 + Math.PI / n, a1 = ((i + 1) / n) * Math.PI * 2 + Math.PI / n;
       const x0 = Math.sin(a0) * R, z0 = Math.cos(a0) * R, x1 = Math.sin(a1) * R, z1 = Math.cos(a1) * R;
@@ -362,8 +362,7 @@ export class World {
   /** the royal castle on its hill behind the plaza: keep, inner towers, curtain wall, flags */
   private castle() {
     const st = stoneMat("#d4ccbe", [6, 3]), roof = slateMat("#2e3a66", [3, 2]);
-    const hill = this.add(new THREE.SphereGeometry(1, 48, 24), grassMat(60), [0, -24, -120]); hill.scale.set(70, 42, 42); hill.castShadow = false;
-    const B = 18; // castle base height (hill top)
+    const B = 0; // the castle stands on the flat plain (user: no hill)
     this.add(new THREE.BoxGeometry(46, 12, 30), st, [0, B + 6, -122]);
     this.battlements(-23, -107, 23, -107, B + 12, 1.0, st);
     for (const [x, z] of [[-23, -107], [23, -107], [-23, -137], [23, -137]]) this.tower([x, B, z], 4, 20, st, roof);
@@ -373,7 +372,7 @@ export class World {
     for (let i = 0; i < 5; i++) { this.add(new THREE.BoxGeometry(1.2, 2.6, 0.2), glassMat(), [-6 + i * 3, B + 22, -116.9]); this.add(new THREE.BoxGeometry(1.2, 2.6, 0.2), glassMat(), [-6 + i * 3, B + 14, -116.9]); }
     this.add(new THREE.BoxGeometry(6, 8, 0.4), woodMat("#4a3020", true, [2, 3]), [0, B + 4, -106.8]);
     // the road up the hill
-    const ramp = this.add(new THREE.BoxGeometry(7, 0.5, 60), cobbleMat(70), [0, 9, -92], this.root, [-0.31, 0, 0]); ramp.castShadow = false;
+    const road = this.add(new THREE.PlaneGeometry(7, 40), cobbleMat(40), [0, 0.016, -88], this.root, [-Math.PI / 2, 0, 0]); road.castShadow = false;
   }
   private church(p: V3, ry: number) {
     const g = new THREE.Group(); g.position.set(...p); g.rotation.y = ry; this.root.add(g);
@@ -454,15 +453,18 @@ export class World {
     const walls = ["#efe4cf", "#e9d2b4", "#f2ead8", "#e6d8c0", "#f0dcc0", "#ece2d2", "#e2d0b8", "#d8c8b0"];
     const roofs = ["#4a5266", "#8a3a2a", "#5a4a44", "#3e4a5a", "#7a4030", "#2e3a52"];
     let k = 0;
-    for (let ring = 0; ring < 4; ring++) {
-      const rad = 22 + ring * 10.5, n = 13 + ring * 6;
+    for (let ring = 0; ring < 7; ring++) {
+      const rad = ring < 5 ? 22 + ring * 9.5 : 80 + (ring - 5) * 12, n = 13 + ring * 6;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2 + ring * 0.21;
         const dx = Math.sin(a), dz = Math.cos(a);
         if (Math.abs(dx * rad) < 6.5 && dz < 0) continue; // the royal road
+        if (ring >= 5 && Math.hypot(dx * rad, dz * rad + 122) < 40) continue; // the castle grounds
+        if (ring >= 5 && dx * rad < -120) continue;
         if (ring === 1 && Math.abs(a - 1.15) < 0.25) continue; // the church
         const p: V3 = [dx * (rad + hash(k) * 2), 0, dz * (rad + hash(k + 1) * 2)];
-        this.house(p, 5.2 + hash(k + 2) * 2.6, 5 + hash(k + 3) * 2, 5.5 + ring * 1.4 + Math.floor(hash(k + 4) * 3) * 2.0, walls[k % walls.length], roofs[(k * 3) % roofs.length], a + Math.PI, this.root, ring === 0);
+        this.house(p, 5.2 + hash(k + 2) * 2.6, 5 + hash(k + 3) * 2, 5.5 + Math.min(ring, 4) * 1.3 + Math.floor(hash(k + 4) * 3) * 2.0, walls[k % walls.length], roofs[(k * 3) % roofs.length], a + Math.PI, this.root, ring === 0);
+        if (ring === 4) k += 0; 
         k++;
       }
     }
@@ -561,6 +563,12 @@ export class World {
     this.add(rbox(19, 0.2, 0.12, 0.03), plastic("#8a5a32", 0.8), [Y[0], 0.85, Y[2] - 9], G);
     this.yardLeaf = leafMat("#5f9a3c").clone(); this.yardTree = this.tree([Y[0] + 6, 0, Y[2] - 5], this.yardLeaf, 1.25, G);
     this.tree([Y[0] - 11, 0, Y[2] - 12], "#3f8a3e", 1.1, G);
+    const yw = ["#efe4cf", "#e9d2b4", "#f2ead8", "#e6d8c0", "#f0dcc0"], yr = ["#4a5266", "#8a3a2a", "#5a4a44", "#3e4a5a"];
+    for (let i = 0; i < 16; i++) {
+      const a = Math.PI * 0.42 + (i / 15) * Math.PI * 1.16, rad = 19 + (i % 2) * 7;
+      const hp: V3 = [Y[0] + Math.sin(a) * rad, 0, Y[2] + Math.cos(a) * rad];
+      this.house(hp, 5.5 + hash(i) * 2, 5.5, 6 + (i % 3) * 2, yw[i % 5], yr[i % 4], a + Math.PI, G, false);
+    }
     this.tree([Y[0] + 12, 0, Y[2] - 10], "#3f8a3e", 1.0, G);
   }
 
@@ -618,15 +626,15 @@ export class World {
       return m;
     };
     const torsoP = K.torso.parent!;
-    plate(torsoP, 2.15, 1.2, 0.35, [0, 3.45, 0.42], 1452); plate(torsoP, 2.15, 0.9, 0.35, [0, 2.35, 0.42], 1470);
-    plate(torsoP, 2.15, 2.1, 0.3, [0, 3, -0.45], 1495); plate(torsoP, 2.25, 0.35, 1.15, [0, 2.05, 0], 1482, trim);
-    plate(K.armL, 1.3, 0.7, 1.3, [0, 0.05, 0], 1448); plate(K.armR, 1.3, 0.7, 1.3, [0, 0.05, 0], 1458);
-    plate(K.armL, 1.1, 0.8, 1.1, [0, -1.55, 0], 1475); plate(K.armR, 1.1, 0.8, 1.1, [0, -1.55, 0], 1488);
-    plate(K.legL, 1.1, 1.0, 1.1, [0, -0.5, 0], 1490); plate(K.legR, 1.1, 1.0, 1.1, [0, -0.5, 0], 1478);
-    plate(K.legL, 1.1, 0.9, 1.15, [0, -1.45, 0.02], 1500); plate(K.legR, 1.1, 0.9, 1.15, [0, -1.45, 0.02], 1503);
-    plate(K.head, 1.36, 0.45, 1.36, [0, 1.15, 0], 1465); plate(K.head, 1.36, 1.0, 0.25, [0, 0.62, -0.6], 1497);
-    plate(K.head, 0.25, 1.0, 1.36, [-0.6, 0.62, 0], 1485); plate(K.head, 0.25, 1.0, 1.36, [0.6, 0.62, 0], 1492);
-    for (let i = 0; i < 5; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.16 * u, 0.7 * u, 4), trim); c.position.set((i - 2) * 0.28 * u, 1.65 * u, 0); K.head.add(c); this.plates.push({ m: c, parent: K.head, at: 1462 + i, v: [(i - 2) * 0.1, 0.5, 0.1], spin: [0.4, 0.2, 0.3] }); }
+    plate(torsoP, 2.15, 1.2, 0.35, [0, 3.45, 0.42], 1487); plate(torsoP, 2.15, 0.9, 0.35, [0, 2.35, 0.42], 1505);
+    plate(torsoP, 2.15, 2.1, 0.3, [0, 3, -0.45], 1530); plate(torsoP, 2.25, 0.35, 1.15, [0, 2.05, 0], 1517, trim);
+    plate(K.armL, 1.3, 0.7, 1.3, [0, 0.05, 0], 1483); plate(K.armR, 1.3, 0.7, 1.3, [0, 0.05, 0], 1493);
+    plate(K.armL, 1.1, 0.8, 1.1, [0, -1.55, 0], 1510); plate(K.armR, 1.1, 0.8, 1.1, [0, -1.55, 0], 1523);
+    plate(K.legL, 1.1, 1.0, 1.1, [0, -0.5, 0], 1525); plate(K.legR, 1.1, 1.0, 1.1, [0, -0.5, 0], 1513);
+    plate(K.legL, 1.1, 0.9, 1.15, [0, -1.45, 0.02], 1535); plate(K.legR, 1.1, 0.9, 1.15, [0, -1.45, 0.02], 1538);
+    plate(K.head, 1.36, 0.45, 1.36, [0, 1.15, 0], 1500); plate(K.head, 1.36, 1.0, 0.25, [0, 0.62, -0.6], 1532);
+    plate(K.head, 0.25, 1.0, 1.36, [-0.6, 0.62, 0], 1520); plate(K.head, 0.25, 1.0, 1.36, [0.6, 0.62, 0], 1527);
+    for (let i = 0; i < 5; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.16 * u, 0.7 * u, 4), trim); c.position.set((i - 2) * 0.28 * u, 1.65 * u, 0); K.head.add(c); this.plates.push({ m: c, parent: K.head, at: 1497 + i, v: [(i - 2) * 0.1, 0.5, 0.1], spin: [0.4, 0.2, 0.3] }); }
     // flying copies (world space), shown once a plate comes off
     for (const p of this.plates) { const f = new THREE.Mesh(p.m.geometry, p.m.material); f.visible = false; f.scale.setScalar(KING_S); f.castShadow = true; R.add(f); this.flyPlates.push(f); }
     K.setFace("angry");
@@ -748,13 +756,13 @@ export class World {
     this.skyU.cLit.value.set(L.glow).lerp(new THREE.Color("#ffffff"), 0.55);
     this.skyU.cShade.value.set(L.hor).lerp(new THREE.Color(L.top), 0.45).multiplyScalar(shot.light === "storm" ? 0.55 : 0.88);
     this.skyU.cAmt.value = shot.light === "rain" ? 0.2 : 1;
-    const envKey = shot.light === "break" ? "break" + Math.round(ramp(f, EV.sun - 10, 1600) * 6) : shot.light;
+    const envKey = shot.light === "break" ? "break" + Math.round(ramp(f, EV.sun - 10, 1608) * 6) : shot.light;
     scene.environment = this.envFor(envKey); scene.environmentIntensity = shot.light === "storm" ? 0.9 : 0.85;
     this.hemi.intensity *= 0.35;
     // lightning flicker in the storm
     const storm = shot.light === "storm" || (shot.light === "break" && f < EV.sun);
     let flick = 0;
-    if (storm) for (const t0 of [968, 1002, 1048, 1140, 1236, 1330, 1395]) if (f >= t0 && f < t0 + 7) flick = Math.max(flick, [1, 0.3, 0.8, 0.2, 0.4, 0.1, 0.05][Math.floor(f - t0)]);
+    if (storm) for (const t0 of [968, 1002, 1048, 1140, 1250, 1360, 1420]) if (f >= t0 && f < t0 + 7) flick = Math.max(flick, [1, 0.3, 0.8, 0.2, 0.4, 0.1, 0.05][Math.floor(f - t0)]);
     this.skyU.flash.value = flick * 0.6; this.hemi.intensity += flick * 1.2;
     // env intensity per scene
     for (const m of this.stdMats()) if (m.metalness < 0.5) m.envMapIntensity = L.env;
@@ -1025,22 +1033,22 @@ export class World {
     }
     // the guards who laugh
     this.guards.forEach((g, i) => {
-      const laugh = f >= EV.spoonKid - 4 + i * 6 && f < 1300;
-      g.a.pose({ pos: g.p, rotY: Math.PI + (i ? -0.5 : 0.5), face: laugh ? "laugh" : f >= 1300 ? "shock" : "nervous", armR: laugh ? [-0.9, -0.1] : [-1.2, 0.2], armL: laugh ? [-2.4, 0.5] : [-0.2, 0.1], lean: laugh ? -0.12 + Math.sin(f * 0.45 + i) * 0.06 : 0, head: [laugh ? -0.25 : 0, 0, 0] });
+      const laugh = f >= EV.spoonKid - 4 + i * 6 && f < 1320;
+      g.a.pose({ pos: g.p, rotY: Math.PI + (i ? -0.5 : 0.5), face: laugh ? "laugh" : f >= 1320 ? "shock" : "nervous", armR: laugh ? [-0.9, -0.1] : [-1.2, 0.2], armL: laugh ? [-2.4, 0.5] : [-0.2, 0.1], lean: laugh ? -0.12 + Math.sin(f * 0.45 + i) * 0.06 : 0, head: [laugh ? -0.25 : 0, 0, 0] });
     });
     if (id === 20) {
-      this.bubble([this.guards[0].p[0], 2.75, this.guards[0].p[2]], "The spoon kid?!", 0.42, ramp(f, EV.spoonKid + 8, EV.spoonKid + 16) * (f < 1300 ? 1 : 0));
-      this.bubble([this.guards[1].p[0], 2.75, this.guards[1].p[2]], "LOL", 0.42, ramp(f, 1238, 1244) * (f < 1300 ? 1 : 0));
+      this.bubble([this.guards[0].p[0], 2.75, this.guards[0].p[2]], "The spoon kid?!", 0.42, ramp(f, EV.spoonKid + 8, EV.spoonKid + 16) * (f < 1320 ? 1 : 0));
+      this.bubble([this.guards[1].p[0], 2.75, this.guards[1].p[2]], "LOL", 0.42, ramp(f, 1262, 1268) * (f < 1320 ? 1 : 0));
     }
     // Kai, five years older
     const kai = this.kaiOld;
-    const walk = ramp(f, EV.kaiWalk, 1215);
+    const walk = ramp(f, EV.kaiWalk, 1240);
     const startP: V3 = [0.6, 0, 9.5];
     const p = f < EV.kaiWalk ? startP : lerp3(startP, KB, walk);
     const raise = smooth(ramp(f, EV.raise, EV.raise + 22));
     const turnBack = smooth(ramp(f, 1625, 1650));
     const catchA = smooth(ramp(f, 1695, 1712));
-    if (f < 1600) kai.pose({ visible: f >= 1150, pos: p, rotY: Math.PI, face: f >= EV.raise - 20 ? "determined" : "determined", walk: f * 0.3, walkAmt: walk > 0 && walk < 1 ? 1 : 0, armR: [-2.9 * raise, 0.25 * raise], armL: [-0.1, 0.05], head: [-0.25 * raise, 0, 0] });
+    if (f < 1600) kai.pose({ visible: f >= 1185, pos: p, rotY: Math.PI, face: f >= EV.raise - 20 ? "determined" : "determined", walk: f * 0.3, walkAmt: walk > 0 && walk < 1 ? 1 : 0, armR: [-2.9 * raise, 0.25 * raise], armL: [-0.1, 0.05], head: [-0.25 * raise, 0, 0] });
     else kai.pose({ pos: KB, rotY: lerp(Math.PI, 0.35, turnBack), face: f >= EV.smile ? "grin" : "smile", armR: [lerp(-0.1, -2.5, catchA), 0.2], armL: [-0.1, 0.05], head: [-0.15 * catchA, 0, 0] });
     if (id === 24) this.bubble([RB[0] + 0.1, 1.38, RB[2]], "...Spoon?", 0.2, ramp(f, EV.whisper, EV.whisper + 6) * (f < 1640 ? 1 : 0));
   }
@@ -1075,7 +1083,7 @@ export class World {
         }
       } else {
         // the tornado: grows from 300 to 2400 spoons
-        const t = ramp(f, 880, 950), count = Math.floor(300 + t * 2100);
+        const t = ramp(f, 905, 955), count = Math.floor(300 + t * 2100);
         for (let i = 0; i < count; i++) {
           const hgt = hash(i) * (2.2 + t * 4.5), r = 1.0 + hgt * 0.45 + hash(i + 3) * 0.5;
           const a = hash(i + 7) * Math.PI * 2 + f * (0.22 - hgt * 0.015);
@@ -1086,11 +1094,11 @@ export class World {
     if (id >= 21 && id <= 23) {
       // 10,000 spoons: appear in the sky, dive at the King, swirl through the armor, scatter at the shatter
       for (let i = 0; i < N_SPOONS; i++) {
-        const app = 1356 + hash(i * 3.1) * 50;
+        const app = EV.summon + hash(i * 3.1) * 50;
         if (f < app) continue;
         const home: V3 = [(hash(i) - 0.5) * 70, 10 + hash(i + 1) * 26, -26 + (hash(i + 2) - 0.2) * 40];
         const pop = backOut(ramp(f, app, app + 8));
-        const dive = 1420 + hash(i + 5) * 75;
+        const dive = EV.dive + hash(i + 5) * 75;
         const tgt: V3 = [KING_P[0] + (hash(i + 8) - 0.5) * 4, 1 + hash(i + 9) * 11, KING_P[2] + (hash(i + 10) - 0.5) * 2.5];
         let p: V3, dir: THREE.Vector3;
         if (f < dive) {

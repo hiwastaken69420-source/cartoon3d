@@ -255,13 +255,13 @@ def sfx_light():
     place(S, pan(glock(m2f(96), 0.9, R, dur=0.8) * 0.7, 0.1), 13.33); place(S, clink(R, f0=3200) * 0.8, 13.33)            # plink
     for k in range(8): place(S, pan(laugh(R, R.uniform(140, 260), R.uniform(1.0, 1.5)) * 0.25, R.uniform(-0.9, 0.9)), 14.85 + R.uniform(0, 0.6))
     rn = rain(7.0); e = np.clip(np.minimum(tt(7.0) / 0.5, (7.0 - tt(7.0)) / 0.6), 0, 1); place(S, rn * e[None, :] * 0.35, 16.3)
-    for tm in [22.5, 24.17, 25.83, 27.67, 29.33]: place(S, whoosh(0.45, R, peak=0.12, f_lo=600, f_hi=4000) * 0.35, tm - 0.05)
+    for tm in [22.5, 25.33, 28.6, 29.33, 30.17]: place(S, whoosh(0.45, R, peak=0.12, f_lo=600, f_hi=4000) * 0.35, tm - 0.05)
     place(S, thunder(3.0, 0.9), 32.15)                                                         # the King
     place(S, pan(fire_whoosh(1.0) * 0.6, -0.4), 35.3); place(S, pan(whoosh(0.6, R, peak=0.15, f_lo=2000, f_hi=8000) * 0.5, 0.4), 35.7)
     place(S, zap(0.9, 0.7), 36.2)
-    place(S, boom(1.0, 3.0), 45.2); place(S, clinks(2.0, 160, 0.18, env=lambda u: min(1, u * 3)), 45.25)  # the summon
-    place(S, whoosh(1.6, R, peak=0.5, f_lo=400, f_hi=5000, width=1.0) * 0.6, 47.2)
-    place(S, boom(1.1, 3.0), 50.5); t = tt(2.0); place(S, widen(hp(R.standard_normal(len(t)), 2500) * np.exp(-t / 0.4) * 0.5, R), 50.5)  # shatter
+    place(S, boom(1.0, 3.0), 45.92); place(S, clinks(2.0, 160, 0.18, env=lambda u: min(1, u * 3)), 45.95)  # the summon
+    place(S, whoosh(1.6, R, peak=0.5, f_lo=400, f_hi=5000, width=1.0) * 0.6, 48.2)
+    place(S, boom(1.1, 3.0), 52.35); t = tt(2.0); place(S, widen(hp(R.standard_normal(len(t)), 2500) * np.exp(-t / 0.4) * 0.5, R), 52.35)  # shatter
     place(S, pan(glock(m2f(98), 0.7, R, dur=1.2) * 0.6, 0.0), 57.19)                            # the catch
     return S[:, :N]
 
@@ -292,7 +292,7 @@ def main():
         b, _ = read_wav(wav); M = np.zeros((2, N)); M[:, : b.shape[1]] = b[:, :N]
         # follow the story: dip during the reveal fizzle, the rain, and the silence before the drop
         g = np.ones(N); tl = np.arange(N) / SR
-        for a0, a1, lvl in [(41.3, 45.15, 0.0)]:
+        for a0, a1, lvl in []:  # user: no music gap at 0:41
             g[(tl >= a0) & (tl < a1)] = lvl
         g = ndimage.uniform_filter1d(g, ns(0.12)); M *= g[None, :]
     else:
